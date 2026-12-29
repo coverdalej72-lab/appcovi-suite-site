@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appcovi | Aussie-built software, white-labelled for your business</title>
+<meta name="description" content="Appcovi builds proven software for farms and small business: Broiler Base Mate, Staff HQ, Rodent Station Logger, Coop Overwatch. White-label any of it under your brand, or get a custom build: CRMs, booking systems, logbooks and more. 100% Australian owned and built.">
+<meta property="og:title" content="Appcovi | Aussie-built software, white-labelled for your business">
+<meta property="og:description" content="Proven products rebranded for each client, plus custom builds. One clear, connected suite.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.webp">
+<style>
+:root{
+  --navy-950:#08111c; --navy-900:#0b1723; --navy-800:#10222f; --panel:#132a3c;
+  --navy-ink:#0d2233;
+  --gold:#d8b66a; --gold-bright:#eccf95; --gold-dim:#a98e50;
+  --cream:#f4efe4; --paper:#fbf8f1;
+  --green:#2e7d5b;
+  --text:#e8eef2; --muted:#9db1bf; --line:#244257;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--navy-950);color:var(--text);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(8,17,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--gold);object-fit:cover}
+.brand span{font-weight:800;letter-spacing:.12em;font-size:19px;color:#fff}
+.navlinks{display:flex;gap:26px;font-size:14.5px;color:var(--muted);font-weight:600}
+.navlinks a:hover{color:var(--gold-bright)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;font-size:14.5px;transition:.18s}
+.btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#231a06;box-shadow:0 6px 18px #d8b66a33}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 24px #d8b66a44}
+.btn-line{border:1.5px solid var(--gold);color:var(--gold-bright)}
+.btn-line:hover{background:#d8b66a14}
+
+/* HERO */
+.hero{padding:84px 0 72px;background:radial-gradient(1100px 500px at 78% -10%,#16344d 0%,var(--navy-950) 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid #d8b66a44;border-radius:999px;padding:8px 16px;background:#d8b66a0d}
+.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-.03em;margin:26px 0 20px;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold-bright)}
+.hero p.lead{font-size:18.5px;line-height:1.65;color:var(--muted);max-width:560px;margin:0}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-card{position:relative;border-radius:26px;padding:14px;background:linear-gradient(180deg,#16344d,#0e2032);border:1px solid var(--line);box-shadow:0 30px 70px #00000066}
+.hero-card img{width:100%;display:block;border-radius:18px}
+.floating{position:absolute;left:26px;right:26px;bottom:26px;background:#ffffffee;border-radius:16px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 26px #0004}
+.floating strong{color:var(--navy-ink);display:block;font-size:14.5px}
+.floating small{color:#5a6b76;font-size:12.5px}
+.pulse{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px #2e7d5b26}
+
+/* BADGE STRIP */
+.strip{background:linear-gradient(180deg,var(--gold),#c8a557);color:#231a06;padding:16px 0}
+.strip .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-weight:800;font-size:14.5px;letter-spacing:.04em}
+.strip span{opacity:.75;font-weight:600}
+
+/* SECTIONS */
+.section{padding:88px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.sec-head .eyebrow{margin-bottom:16px}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;margin:0 0 14px;color:#fff}
+.sec-head p{color:var(--muted);font-size:17px;line-height:1.65;margin:0}
+
+/* PRODUCTS */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{background:linear-gradient(180deg,var(--panel),#0e2333);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.prod:hover{transform:translateY(-5px);border-color:#d8b66a55;box-shadow:0 18px 40px #00000055}
+.prod img.photo{height:172px;width:100%;object-fit:cover;display:block}
+.prod .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.chip{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.chip.live{background:#2e7d5b;color:#eafff4}
+.chip.soon{background:#d8b66a22;color:var(--gold-bright);border:1px solid #d8b66a55}
+.chip.mod{background:#d8b66a14;color:var(--gold-bright);border:1px dashed #d8b66a66}
+.prod h3{margin:12px 0 8px;font-size:19px;color:#fff;letter-spacing:-.01em}
+.prod p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;flex:1}
+.prod a.go{margin-top:16px;font-weight:800;color:var(--gold-bright);font-size:13.5px}
+.prod a.go:hover{text-decoration:underline}
+.mod-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.mod-row .chip{font-size:11.5px;padding:8px 14px}
+
+/* WHITE LABEL */
+.wl{background:linear-gradient(180deg,#0e2130,#0b1723);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.wl h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;color:#fff;margin:14px 0 16px}
+.wl h2 em{font-style:normal;color:var(--gold-bright)}
+.wl p{color:var(--muted);line-height:1.7;font-size:16.5px}
+.steps{display:grid;gap:16px;margin-top:30px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.step .num{font-size:26px;font-weight:900;color:var(--gold);min-width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#d8b66a14;border:1px solid #d8b66a44}
+.step strong{display:block;color:#fff;margin-bottom:4px}
+.step span{color:var(--muted);font-size:14.5px;line-height:1.55}
+.wl-photo img{border-radius:22px;border:1px solid var(--line);box-shadow:0 26px 60px #00000055;display:block}
+
+/* THINGS WE CAN BUILD */
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.build{background:#0d1f2e;border:1px solid var(--line);border-radius:18px;padding:22px;transition:.2s}
+.build:hover{border-color:#d8b66a55;transform:translateY(-4px)}
+.build .mono{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:13px;color:#231a06;background:linear-gradient(180deg,var(--gold-bright),var(--gold));margin-bottom:16px}
+.build h3{margin:0 0 7px;font-size:16.5px;color:#fff}
+.build p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.build-cta{text-align:center;margin-top:36px}
+
+/* DEMO CRM */
+.demo{background:linear-gradient(180deg,#10222f,#0b1723)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.demo .panel{background:#0d1f2e;border:1px solid var(--line);border-radius:20px;padding:28px}
+.demo h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;color:#fff;margin:14px 0 14px}
+.demo p{color:var(--muted);line-height:1.7}
+.demo ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.demo li{display:flex;gap:10px;color:#dfe9ef;font-size:15px}
+.tick{color:var(--gold);font-weight:900}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price{background:#0d1f2e;border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column}
+.price.hot{border-color:#d8b66a77;background:linear-gradient(180deg,#1a3145,#0d1f2e);position:relative}
+.price .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#231a06;font-size:11px;font-weight:900;letter-spacing:.12em;padding:6px 14px;border-radius:999px}
+.price h3{margin:4px 0 6px;color:#fff;font-size:18px}
+.price .from{color:var(--muted);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.price .amt{font-size:30px;font-weight:900;color:var(--gold-bright);margin:10px 0 2px}
+.price .amt small{font-size:14px;color:var(--muted);font-weight:600}
+.price ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;flex:1}
+.price li{display:flex;gap:9px;font-size:14px;color:#d7e2e9;line-height:1.5}
+.fine{text-align:center;color:#71879a;font-size:13px;margin-top:30px;line-height:1.6}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why{background:#0d1f2e;border:1px solid var(--line);border-radius:18px;padding:26px}
+.why .tick{font-size:22px}
+.why h3{color:#fff;margin:10px 0 8px;font-size:17px}
+.why p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+
+/* CONTACT */
+.contact{text-align:center;padding:90px 0;background:radial-gradient(900px 400px at 50% 0%,#16344d,var(--navy-950))}
+.contact h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;color:#fff;margin:16px 0 12px}
+.contact p{color:var(--muted);font-size:17px;max-width:560px;margin:0 auto}
+.contact .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.contact .detail{margin-top:26px;color:#b9c8d3;font-size:15.5px;line-height:1.9}
+.contact .detail a{color:var(--gold-bright);font-weight:700}
+.contact .detail a:hover{text-decoration:underline}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:44px 0 40px;background:#070f18}
+.foot-badges{display:flex;justify-content:center;margin-bottom:22px}
+.foot-badges img{max-width:420px;opacity:.9}
+.notice{max-width:860px;margin:0 auto;color:#71879a;font-size:12px;line-height:1.7;text-align:center}
+.notice strong{color:#aebfc9}
+.foot-legal{display:flex;justify-content:center;gap:24px;color:#5c7285;font-size:12.5px;margin-top:18px;flex-wrap:wrap}
+
+@media(max-width:960px){
+  .hero-grid,.wl-grid,.demo-grid{grid-template-columns:1fr}
+  .prod-grid,.build-grid,.price-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
+  .navlinks{display:none}
+}
+@media(max-width:560px){
+  .prod-grid,.build-grid,.price-grid,.why-grid{grid-template-columns:1fr}
+  .section{padding:64px 0}
+  .hero{padding:56px 0 56px}
+  .floating{left:18px;right:18px;bottom:18px}
+}
+</style>
+</head>
+<body id="top">
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Appcovi shield logo"><span>APPCOVI</span></a>
+  <div class="navlinks">
+    <a href="#products">Products</a><a href="#whitelabel">White-label</a><a href="#builds">Custom builds</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn btn-gold" href="#contact">Get a quote</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Software &amp; apps, built in Australia</span>
+    <h1>Proven software,<br><em>rebuilt for your business.</em></h1>
+    <p class="lead">Appcovi builds working software for farms and small business. Take any product off the shelf, or have us white-label it under your brand. Need something that does not exist yet? We build that too.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#products">See what we've built</a>
+      <a class="btn btn-line" href="#builds">Custom builds</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img src="assets/hero.webp" alt="Appcovi poultry management dashboard in a broiler shed">
+    <div class="floating">
+      <div><strong>Built on real farms, for real work</strong><small>Daily shed results · Compliance · Team · AI</small></div>
+      <div class="pulse"></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+  <div>100% AUSSIE OWNED &amp; BUILT</div>
+  <span>Broiler Base Mate · Staff HQ · Rodent Station Logger · Coop Overwatch</span>
+</div></div>
+
+<section class="section" id="products"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">The products</span>
+    <h2>Built, shipped and working today</h2>
+    <p>Purpose-built tools for the work that happens every day across sheds, teams and paperwork. Every one of them can be white-labelled for your business.</p>
+  </div>
+  <div class="prod-grid">
+    <article class="prod">
+      <img class="photo" src="assets/bbm.webp" alt="Broiler Base Mate on a poultry farm">
+      <div class="body"><span class="chip live">Live product</span><h3>Broiler Base Mate</h3>
+      <p>Daily broiler shed management: batch results, feed and mortality records and clear farm reporting, from day old to pickup.</p>
+      <a class="go" href="https://broilerbasemate.com.au" target="_blank" rel="noopener">Open broilerbasemate.com.au ↗</a></div>
+    </article>
+    <article class="prod">
+      <img class="photo" src="assets/staffhq.webp" alt="Staff HQ training and team dashboard">
+      <div class="body"><span class="chip live">Live product</span><h3>Staff HQ</h3>
+      <p>Training records, SOPs, rosters and team sign-offs, simple and audit-ready. Parts Mate, Fleet Mate and Trip Mate live inside it.</p>
+      <a class="go" href="https://trainingmatrixhq.com.au" target="_blank" rel="noopener">Open trainingmatrixhq.com.au ↗</a></div>
+    </article>
+    <article class="prod">
+      <img class="photo" src="assets/rsl.webp" alt="Rodent Station Logger bait stations around a shed">
+      <div class="body"><span class="chip live">Live product</span><h3>Rodent Station Logger</h3>
+      <p>Station activity, bait takes and compliance records kept organised, logged from the shed and readable from anywhere.</p>
+      <a class="go" href="#contact">Ask for a demo →</a></div>
+    </article>
+    <article class="prod">
+      <img class="photo" src="assets/overwatch.webp" alt="Coop Overwatch farm monitoring dashboard">
+      <div class="body"><span class="chip live">Live program</span><h3>Coop Overwatch</h3>
+      <p>The whole-farm program: shed alerts, rosters, timesheets and day-to-day operations in one place, with Mother Hen AI as its companion brain.</p>
+      <a class="go" href="#contact">Demo on request →</a></div>
+    </article>
+    <article class="prod">
+      <img class="photo" src="assets/results.webp" alt="Farm results dashboard on a tablet outside a shed">
+      <div class="body"><span class="chip live">Live product</span><h3>Farm Results</h3>
+      <p>Turns shed-level batch data into clear, useful farm results: performance, trends and the numbers worth acting on.</p>
+      <a class="go" href="#contact">Demo on request →</a></div>
+    </article>
+    <article class="prod">
+      <img class="photo" src="assets/rsl.webp" alt="Digital Batch Booklet farm records" style="filter:saturate(.55) brightness(.8)">
+      <div class="body"><span class="chip soon">Coming soon</span><h3>Digital Batch Booklet</h3>
+      <p>Every batch's daily records, applications and supporting paperwork kept together in one easy digital booklet.</p>
+      <a class="go" href="#contact">Register interest →</a></div>
+    </article>
+  </div>
+  <div class="mod-row">
+    <span class="chip mod">Mother Hen AI · inside Coop Overwatch</span>
+    <span class="chip mod">Parts Mate · inside Staff HQ</span>
+    <span class="chip mod">Fleet Mate · inside Staff HQ</span>
+    <span class="chip mod">Trip Mate · inside Staff HQ</span>
+  </div>
+</div></section>
+
+<section class="section wl" id="whitelabel"><div class="wrap wl-grid">
+  <div>
+    <span class="eyebrow">White-label</span>
+    <h2>Your brand.<br><em>Our engine.</em></h2>
+    <p>Every Appcovi product is built white-label ready. Pick a proven product and we rebuild it under your brand: your logo, your colours, your login page. Your team sees your business, not ours. Your data stays yours.</p>
+    <p>Because it rides on Appcovi's platform, you get the whole product without paying to build it from scratch, and upkeep stays a flat monthly fee instead of a second salary.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><strong>Pick your product</strong><span>Broiler Base Mate, Staff HQ, Rodent Station Logger, Coop Overwatch or the lot.</span></div></div>
+      <div class="step"><div class="num">2</div><div><strong>We rebrand and tailor</strong><span>Your branding applied, your workflows tuned, your team's words used, not software-speak.</span></div></div>
+      <div class="step"><div class="num">3</div><div><strong>You go live</strong><span>Your own login for your team, your data behind it, and Appcovi keeps it running.</span></div></div>
+    </div>
+  </div>
+  <div class="wl-photo"><img src="assets/results.webp" alt="White-labelled farm dashboard on a tablet"></div>
+</div></section>
+
+<section class="section" id="builds"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Custom builds</span>
+    <h2>Things we can build for you</h2>
+    <p>Not just our own products. If it runs a business, we can build it: the same Australian-made, plain-English approach, shaped around the way your crew actually works.</p>
+  </div>
+  <div class="build-grid">
+    <div class="build"><div class="mono">CRM</div><h3>Custom CRMs</h3><p>Customers, jobs and follow-ups in one place, built around your sales flow instead of a global template.</p></div>
+    <div class="build"><div class="mono">BKG</div><h3>Booking &amp; appointments</h3><p>Bookings, calendars and reminders for crews, visits and equipment, without double-ups.</p></div>
+    <div class="build"><div class="mono">JOB</div><h3>Job &amp; quote tracking</h3><p>Quotes, jobs and variations tracked from first enquiry to invoice, with nothing forgotten.</p></div>
+    <div class="build"><div class="mono">STK</div><h3>Inventory &amp; parts</h3><p>Stock counts, minimum levels and reorder flags for sheds, workshops and stores.</p></div>
+    <div class="build"><div class="mono">FLT</div><h3>Fleet &amp; trip logbooks</h3><p>Vehicle logbooks and trip records, ATO-ready, logged by voice in seconds. Ask about Trip Mate.</p></div>
+    <div class="build"><div class="mono">TRN</div><h3>Training &amp; compliance</h3><p>Inductions, tickets, SOP sign-offs and expiry alerts, audit-ready without the shoebox of paper.</p></div>
+    <div class="build"><div class="mono">RPT</div><h3>Reporting dashboards</h3><p>The numbers that matter, on one screen: production, costs, people and progress.</p></div>
+    <div class="build"><div class="mono">WEB</div><h3>Client portals &amp; websites</h3><p>A clean home for your business online, plus portals where customers see their own jobs and records.</p></div>
+    <div class="build"><div class="mono">AI</div><h3>AI helpers</h3><p>Voice entry in the shed or the ute, photo identification, and software that reads your paperwork for you.</p></div>
+  </div>
+  <div class="build-cta"><a class="btn btn-gold" href="#contact">Tell us what slows your day down</a></div>
+</div></section>
+
+<section class="section demo" id="demo"><div class="wrap demo-grid">
+  <div>
+    <span class="eyebrow">Try before you buy</span>
+    <h2>See it working:<br><em>the Appcovi demo CRM</em></h2>
+    <p>Words are cheap, so we are building a working demo CRM in Appcovi styling that you can click through yourself: customers, jobs, notes and follow-ups, the same engine we tailor for every client.</p>
+    <ul>
+      <li><span class="tick">✓</span> Click through a real product, not screenshots</li>
+      <li><span class="tick">✓</span> Then we tailor that exact base to your business</li>
+      <li><span class="tick">✓</span> Your logo, your colours, your login</li>
+    </ul>
+    <div class="actions" style="display:flex;gap:14px;margin-top:30px;flex-wrap:wrap">
+      <a class="btn btn-gold" href="#contact">Ask for early access</a>
+    </div>
+  </div>
+  <div class="panel">
+    <img src="assets/overwatch.webp" alt="Appcovi demo CRM preview" style="border-radius:14px;display:block">
+    <p style="margin:16px 0 0;font-size:13px;color:#71879a">Demo CRM in the workshop. Early access open for businesses who want to see their version before they commit.</p>
+  </div>
+</div></section>
+
+<section class="section" id="pricing"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Guide pricing</span>
+    <h2>Straight pricing, no surprises</h2>
+    <p>Every build is quoted on its own merits, but these are the honest ballparks so you know where you stand before you call.</p>
+  </div>
+  <div class="price-grid">
+    <div class="price">
+      <h3>Website</h3><div class="from">White-label site</div>
+      <div class="amt">$2,500&ndash;3,500<small> build</small></div>
+      <ul>
+        <li><span class="tick">✓</span> Your brand, built and launched</li>
+        <li><span class="tick">✓</span> From $99/month upkeep</li>
+        <li><span class="tick">✓</span> Hosting on your own card</li>
+      </ul>
+    </div>
+    <div class="price hot"><div class="tag">MOST POPULAR</div>
+      <h3>Simple app</h3><div class="from">Logins, records, data</div>
+      <div class="amt">$6,000&ndash;9,000<small> build</small></div>
+      <ul>
+        <li><span class="tick">✓</span> A working app for your team</li>
+        <li><span class="tick">✓</span> From $249/month upkeep</li>
+        <li><span class="tick">✓</span> Your data stays yours</li>
+      </ul>
+    </div>
+    <div class="price">
+      <h3>Larger custom build</h3><div class="from">Multi-module platform</div>
+      <div class="amt">$15,000&ndash;25,000<small> build</small></div>
+      <ul>
+        <li><span class="tick">✓</span> Built in stages you sign off</li>
+        <li><span class="tick">✓</span> From $499/month upkeep</li>
+        <li><span class="tick">✓</span> AI features quoted separately</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">50% deposit locks in a build. Hosting and upkeep ride on your own accounts, so nothing is held hostage. Guide pricing only: every job gets its own quote.</p>
+</div></section>
+
+<section class="section" id="why"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Why Appcovi</span>
+    <h2>Software from someone who does the work</h2>
+    <p>Appcovi is built by Jason Coverdale, a working farm manager in South Australia. These products were shaped in sheds and workshops before they were ever sold.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why"><span class="tick">✓</span><h3>Built around real work</h3><p>No generic business software dressed up for agriculture. Workflows that match what actually happens on the ground.</p></div>
+    <div class="why"><span class="tick">✓</span><h3>Plain English, whole team</h3><p>If your newest starter cannot use it on day one, it goes back to the workshop. Clear beats clever, every time.</p></div>
+    <div class="why"><span class="tick">✓</span><h3>Local, and it stays local</h3><p>One Australian owner-builder. You deal with the person who built it, and your data is never held hostage.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <span class="eyebrow">Get started</span>
+  <h2>Ready when you are.</h2>
+  <p>Ring, text or email. Tell us what your business needs and you will get a straight answer and a straight quote.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="mailto:appcovi2026@gmail.com">Email Appcovi</a>
+    <a class="btn btn-line" href="tel:+61428337887">Call 0428 337 887</a>
+  </div>
+  <div class="detail">
+    <a href="mailto:appcovi2026@gmail.com">appcovi2026@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+61428337887">0428 337 887</a> &nbsp;·&nbsp; South Australia<br>
+    <a href="https://broilerbasemate.com.au" target="_blank" rel="noopener">broilerbasemate.com.au</a> &nbsp;·&nbsp; <a href="https://trainingmatrixhq.com.au" target="_blank" rel="noopener">trainingmatrixhq.com.au</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-badges"><img src="assets/appcovi-badges.svg" alt="Appcovi badges: farm focused, practical by design, Appcovi original"></div>
+  <div class="notice">
+    <strong>Website notice.</strong> This site is operated by Appcovi. We collect no personal information here unless you contact us, and we use contact details only to reply to your enquiry. No advertising cookies or behavioural tracking; no payments or card details are handled by this site. Product names, features and preview content may change. Appcovi software supports but never replaces your farm's or business's legal, safety, biosecurity or workplace obligations. Privacy questions or access/correction requests: <a href="mailto:appcovi2026@gmail.com" style="color:var(--gold-bright)">appcovi2026@gmail.com</a>.<br>
+    <strong>Copyright.</strong> &copy; 2026 Appcovi. The Appcovi name, logo, product names, software, designs, text and images are owned by or licensed to Appcovi and may not be copied or reused without permission. All rights reserved.
+  </div>
+  <div class="foot-legal"><span>100% Australian owned &amp; built</span><span>Poultry management software &amp; business apps</span></div>
+</div></footer>
+
+</body></html>
